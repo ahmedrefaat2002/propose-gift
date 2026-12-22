@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#09152d">
+    <title>Ever Tide — Maldives After Dark</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+      body {
+        color: #fff8f1;
+        background: #09152d;
+        font-family: Georgia, "Times New Roman", serif;
+      }
+      canvas { display: block; }
+      .scene-ui {
+        position: fixed;
+        z-index: 1;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: clamp(16px, 4vw, 36px);
+        pointer-events: none;
+      }
+      header { text-align: center; text-shadow: 0 2px 12px #593a45a8; }
+      h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 3rem); letter-spacing: .04em; }
+      .location { margin: 2px 0 0; font-size: .85rem; letter-spacing: .2em; text-transform: uppercase; }
+      #message { margin: 10px 0 4px; font-size: clamp(1rem, 2.8vw, 1.25rem); }
+      #quote { margin: 0; font-size: clamp(.85rem, 2vw, 1rem); opacity: .9; }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 9px;
+        max-width: 760px;
+        margin: 0 auto;
+        pointer-events: auto;
+      }
+      button {
+        border: 1px solid #fff9;
+        border-radius: 999px;
+        padding: 10px 17px;
+        color: #fffaf3;
+        background: #493743c9;
+        font: 600 .95rem Georgia, "Times New Roman", serif;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        transition: background .2s, transform .2s;
+      }
+      button:hover { background: #7b4e60e8; transform: translateY(-2px); }
+      button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+      #musicToggle {
+        position: fixed;
+        z-index: 3;
+        top: 18px;
+        right: 18px;
+        pointer-events: auto;
+      }
+      #loading {
+        position: fixed;
+        z-index: 2;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: #fff8f1;
+        background: #09152d;
+        font-size: 1.2rem;
+        transition: opacity .75s;
+      }
+      #loading.hidden { pointer-events: none; }
+      @media (max-width: 520px) {
+        .scene-ui { padding: 20px 12px; }
+        .controls { gap: 7px; }
+        button { padding: 9px 13px; font-size: .88rem; }
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="loading" role="status">Creating your little paradise…</div>
+    <button id="musicToggle" type="button" aria-pressed="false">Start music</button>
+    <main class="scene-ui">
+      <header>
+        <h1>Ever Tide</h1>
+        <p class="location">Maldives · After dark</p>
+        <p id="message" aria-live="polite">Welcome to our little paradise in the Maldives. 🏝️❤️</p>
+        <p id="quote">“5,000 miles apart, but never far from my heart.”</p>
+      </header>
+      <nav class="controls" aria-label="Choose a scene">
+        <button type="button" data-action="flower">Give her a flower</button>
+        <button type="button" data-action="girlfriend">Will you be my girlfriend?</button>
+        <button type="button" data-action="propose">Propose</button>
+        <button type="button" data-action="skyMessage">Love message plane</button>
+        <button type="button" data-action="fireworks">Fireworks</button>
+        <button type="button" data-action="hug">Hug</button>
+        <button type="button" data-action="kiss">Kiss</button>
+        <button type="button" data-action="dance">Dance</button>
+        <button type="button" data-action="hands">Hold hands</button>
+        <button type="button" data-action="walk">Walk</button>
+        <button type="button" data-action="dinner">Romantic dinner</button>
+        <button type="button" data-action="sit">Watch sunset</button>
+        <button type="button" data-action="reset">Home</button>
+        <button type="button" id="photoButton">Save photo</button>
+      </nav>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
